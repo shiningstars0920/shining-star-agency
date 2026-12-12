@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Shining Star | Build Your Own Brand. Live on Your Terms.</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Build your own ecommerce brand with a small, low-risk investment. We build it and run it with you. 500+ stores built, plans from $100.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,16 +141,86 @@ html{scroll-behavior:smooth}
 .two{grid-template-columns:1fr}
 .cform{padding:20px}
 }
+
+/* ---- v3 additions ---- */
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+.logo{display:inline-block}
+header nav a{padding:6px 0}
+header nav a:hover{color:var(--ink)}
+
+/* currency: 20% fainter, a few shine */
+.fx{z-index:60}
+.fx span.sh{animation:fall var(--d) linear var(--dl) infinite,shine var(--sd) ease-in-out var(--sdl) infinite}
+@keyframes shine{0%,62%,100%{color:var(--accent);text-shadow:0 0 0 rgba(255,190,60,0)}
+ 80%{opacity:.30;color:#D9A21B;text-shadow:0 0 14px rgba(255,196,60,.55),0 0 28px rgba(255,196,60,.25)}}
+
+/* hero banner */
+.bn{position:relative;width:100%;max-width:880px;margin-top:28px;border-radius:20px;padding:22px 22px 20px;text-align:left;color:#fff;overflow:hidden;
+ background:radial-gradient(120% 140% at 85% -10%,rgba(99,91,255,.55),transparent 55%),radial-gradient(90% 120% at 0% 110%,rgba(255,196,60,.16),transparent 55%),linear-gradient(135deg,#1B1D3A,#14161A);
+ box-shadow:0 30px 60px -34px rgba(20,22,40,.6)}
+.bn-top{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-bottom:20px}
+.bn-t{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;line-height:1.25}
+.bn-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.bn-chips{display:flex;gap:8px;flex-wrap:wrap}
+.bn-chips span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.bn-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}
+.bn-img{display:block;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 14px 26px -12px rgba(0,0,0,.55)}
+.bn-img:nth-child(even){transform:translateY(12px)}
+.bn-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.bn-link{display:inline-block;margin-top:30px;font-size:14px;font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
+.bn-link:hover{border-color:#fff}
+
+/* floating actions */
+.float{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.f-wa{display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 14px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;font-size:15px;box-shadow:0 10px 26px rgba(18,140,70,.4);position:relative}
+.f-wa::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.5);animation:ring 3.2s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+.f-wa:hover{background:#1FBF5B}
+.f-top{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 18px rgba(20,22,26,.16)}
+.f-top[hidden]{display:none}
+.wa-alt{margin:-22px 0 22px;font-size:14px;color:var(--muted)}
+.wa-alt a{color:#12805C;font-weight:700;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.f-wa::before{animation:none}}
+
+/* all-device tuning */
+@media(max-width:900px){
+ header{padding:16px 24px}header nav{gap:18px;font-size:14px}
+ .hero{padding:72px 28px 48px}section.w,.cta,.stats{padding-left:28px;padding-right:28px}
+ .bn-t{font-size:16px}
+}
+@media(max-width:680px){
+ header{flex-wrap:wrap;gap:10px 12px;padding:14px 18px 10px}
+ header nav{display:flex;order:3;width:100%;gap:20px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-top:2px}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{padding:8px 0}
+ .hero{padding:40px 18px 32px;gap:16px}
+ .hero h1{font-size:34px}
+ section.w,.cta,.stats{padding-left:18px;padding-right:18px}
+ .btns .btn{text-align:center}
+ .bn{padding:18px 16px 16px;border-radius:16px;margin-top:20px}
+ .bn-t{font-size:15px}
+ .bn-strip{grid-template-columns:repeat(3,1fr);gap:10px}
+ .bn-img:nth-child(n+4){display:none}
+ .bn-img:nth-child(even){transform:translateY(8px)}
+ .bn-link{margin-top:24px}
+ .cform input,.cform select,.cform textarea{font-size:16px}
+ .f-wa{width:56px;padding:0;justify-content:center}
+ .f-wa .f-lbl{display:none}
+ .wa-alt{margin-top:-18px}
+}
+@media(max-width:360px){.hero h1{font-size:30px}.clock b{font-size:24px}.seat{width:30px;height:30px;font-size:13px}}
 </style>
 </head>
 <body>
+<div id="top"></div>
 <div class="fx" id="fx" aria-hidden="true"></div>
 
 <div class="bar" id="topbar">Current intake closes in <b id="tb-time">3d 00h 00m</b> &nbsp;·&nbsp; <b id="tb-seats">7</b> of 7 seats left</div>
 
 <header>
-  <div class="sg" style="font-weight:700;font-size:20px;letter-spacing:-.3px">Shining Star</div>
-  <nav aria-label="Primary"><a href="#plans">Plans</a><a href="#work">Our work</a><a href="#why">Why us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a href="#top" class="sg logo" style="font-weight:700;font-size:20px;letter-spacing:-.3px" aria-label="Shining Star, back to top">Shining Star</a>
+  <nav aria-label="Primary"><a href="#top">Home</a><a href="#plans">Plans</a><a href="#work">Our work</a><a href="#why">Why us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <a href="#contact" class="btn btn-p" style="padding:12px 20px;font-size:14px">Book a free call</a>
 </header>
 
@@ -166,23 +236,19 @@ html{scroll-behavior:smooth}
   </div>
   <div id="hero-seats" style="font-size:14px;color:var(--accent);font-weight:600">Only a few seats left. This window is short.</div>
 
-  <div class="dash" role="img" aria-label="Example Shopify store analytics: sales, orders, conversion rate and average order value over the last 30 days">
-    <div class="dash-h">
-      <div class="dash-t"><span class="dot"></span>Store analytics<span class="dash-r">Last 30 days</span></div>
-      <span class="dash-p">Example store data</span>
+  <div class="bn" role="region" aria-label="Shopify stores we have built">
+    <div class="bn-top">
+      <div class="bn-t"><span class="bn-dot"></span>500+ Shopify stores built for brand owners</div>
+      <div class="bn-chips"><span>6+ years</span><span>4.8★ client rating</span><span>600+ projects</span></div>
     </div>
-    <div class="kpis">
-      <div class="kpi"><span>Total sales</span><b>$12,480</b><i>▲ 18.4%</i></div>
-      <div class="kpi"><span>Orders</span><b>214</b><i>▲ 12.1%</i></div>
-      <div class="kpi"><span>Conversion rate</span><b>2.9%</b><i>▲ 0.6 pts</i></div>
-      <div class="kpi"><span>Avg. order value</span><b>$58.32</b><i>▲ 5.7%</i></div>
+    <div class="bn-strip">
+      <span class="bn-img"><img data-ref="0" alt="" width="400" height="400"></span>
+      <span class="bn-img"><img data-ref="9" alt="" width="400" height="400"></span>
+      <span class="bn-img"><img data-ref="6" alt="" width="400" height="400"></span>
+      <span class="bn-img"><img data-ref="8" alt="" width="400" height="400"></span>
+      <span class="bn-img"><img data-ref="4" alt="" width="400" height="400"></span>
     </div>
-    <svg class="chart" viewBox="0 0 600 130" preserveAspectRatio="none" aria-hidden="true">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F46E5" stop-opacity=".28"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></linearGradient></defs>
-      <g stroke="#ECEAE4" stroke-width="1" vector-effect="non-scaling-stroke"><line x1="0" y1="32" x2="600" y2="32"/><line x1="0" y1="65" x2="600" y2="65"/><line x1="0" y1="98" x2="600" y2="98"/></g>
-      <path d="M0,104 L50,96 L100,101 L150,84 L200,89 L250,68 L300,75 L350,54 L400,60 L450,38 L500,45 L550,24 L600,28 L600,130 L0,130 Z" fill="url(#g)"/>
-      <path d="M0,104 L50,96 L100,101 L150,84 L200,89 L250,68 L300,75 L350,54 L400,60 L450,38 L500,45 L550,24 L600,28" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-    </svg>
+    <a href="#work" class="bn-link">See our store designs →</a>
   </div>
 </div>
 
@@ -340,6 +406,7 @@ html{scroll-behavior:smooth}
     <a href="#" class="back">← Back to home</a>
     <h2>Contact us</h2>
     <p class="sub">Tell us about your idea. We'll reply and tell you honestly which plan fits.</p>
+    <p class="wa-alt">Prefer WhatsApp? <a href="https://wa.me/923336062638?text=Hi%20Shining%20Star%2C%20I%27d%20like%20to%20know%20more%20about%20your%20plans." target="_blank" rel="noopener">Chat with us</a></p>
     <form id="cf" class="cform" novalidate>
       <div class="two">
         <label>Your name<input type="text" name="name" autocomplete="name" required></label>
@@ -366,6 +433,15 @@ html{scroll-behavior:smooth}
   <div class="cfoot">Shining Star · We help you build and run your own ecommerce brand</div>
 </section>
 
+<!-- FLOATING ACTIONS -->
+<div class="float" id="float">
+  <a href="#top" class="f-top" id="f-top" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="https://wa.me/923336062638?text=Hi%20Shining%20Star%2C%20I%27d%20like%20to%20know%20more%20about%20your%20plans." class="f-wa" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16.04 4C9.4 4 4 9.38 4 16.01c0 2.3.65 4.54 1.88 6.48L4 28l5.7-1.85A12 12 0 0 0 16.04 28C22.66 28 28 22.62 28 16 28 9.38 22.66 4 16.04 4zm0 21.9c-1.9 0-3.75-.52-5.36-1.5l-.38-.23-3.38 1.1 1.1-3.3-.25-.4A9.86 9.86 0 0 1 6.1 16c0-5.46 4.46-9.9 9.94-9.9 5.46 0 9.9 4.44 9.9 9.9 0 5.46-4.44 9.9-9.9 9.9zm5.44-7.4c-.3-.15-1.76-.87-2.03-.97-.28-.1-.48-.15-.68.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.8-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.25-.58-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.08 4.5.7.3 1.26.5 1.7.62.72.23 1.37.2 1.88.12.58-.08 1.76-.72 2-1.42.25-.7.25-1.3.18-1.42-.08-.12-.28-.2-.58-.35z"/></svg>
+    <span class="f-lbl">Chat with us</span>
+  </a>
+</div>
+
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Store preview">
   <button class="lb-x" type="button" aria-label="Close preview">×</button>
   <img id="lb-img" alt="">
@@ -376,19 +452,37 @@ html{scroll-behavior:smooth}
   /* ---------- falling currency ---------- */
   var fx=document.getElementById('fx'),sym=['$','\u20AC','\u00A3'];
   function r(a,b){return a+Math.random()*(b-a)}
-  for(var i=0;i<18;i++){
+  var N=innerWidth<680?11:18;
+  for(var i=0;i<N;i++){
     var s=document.createElement('span'),st=s.style,r0=r(-25,25);
     s.textContent=sym[i%3];
     st.setProperty('--x',r(1,97).toFixed(1)+'%');
     st.setProperty('--s',Math.round(r(16,34))+'px');
-    st.setProperty('--o',r(.07,.14).toFixed(2));
+    st.setProperty('--o',r(.056,.112).toFixed(3)); /* 20% fainter than before (.07-.14) */
     st.setProperty('--d',Math.round(r(28,48))+'s');
     st.setProperty('--dl','-'+Math.round(r(0,48))+'s');
     st.setProperty('--dx',Math.round(r(-70,70))+'px');
     st.setProperty('--r0',Math.round(r0)+'deg');
     st.setProperty('--r1',Math.round(r0+r(-70,70))+'deg');
+    if(i%3===1||i%7===0){ /* about a third of them shine now and then */
+      s.className='sh';
+      st.setProperty('--sd',Math.round(r(7,13))+'s');
+      st.setProperty('--sdl','-'+Math.round(r(0,13))+'s');
+    }
     fx.appendChild(s);
   }
+
+  /* ---------- hero banner uses the store images below ---------- */
+  var refImgs=document.querySelectorAll('.ref img');
+  Array.prototype.forEach.call(document.querySelectorAll('.bn-img img'),function(im){
+    var src=refImgs[+im.getAttribute('data-ref')];
+    if(src){im.src=src.src}else{im.parentNode.style.display='none'}
+  });
+
+  /* ---------- back-to-top button ---------- */
+  var ft=document.getElementById('f-top');
+  function sc(){ft.hidden=window.scrollY<600||!document.getElementById('home')||document.getElementById('home').hidden}
+  window.addEventListener('scroll',sc,{passive:true});sc();
 
   /* ---------- intake timer ---------- */
   // Edit these to change the cycle.
