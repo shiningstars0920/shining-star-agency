@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Shining Star | Shopify Store Design and Management from $100</title>
+<title>Shining Star | Start Your Own Online Business from $100</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Official Shopify Partner since 2019. We build your Shopify store from $100 and can run it with you. Book a free Zoom or phone call.">
+<meta name="description" content="Start your own online business without a big investment. We build your Shopify store from $100 and can run and grow it for you.">
 <meta name="theme-color" content="#034D3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23034D3E'/%3E%3Cpath d='M12 4l2.2 5.8L20 12l-5.8 2.2L12 20l-2.2-5.8L4 12l5.8-2.2z' fill='%23FFC83D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -392,6 +392,17 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 }
 @media(max-width:680px){.dash{margin-top:32px;padding:16px}.d-kpis b{font-size:19px}.d-kpis div{padding:8px}.d-feed li:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){.dash{opacity:1;animation:none}.d-feed li.new{animation:none}}
+
+/* opportunity comparison and plan labels */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:860px;margin:0 auto}
+.vs .card.win{border:2px solid var(--g2);background:var(--tint)}
+.vl{list-style:none;margin:12px 0 0;padding:0;font-size:15px;line-height:1.5}
+.vl li{position:relative;padding:7px 0 7px 26px}
+.vl li::before{position:absolute;left:0;font-weight:700}
+.vl.no{color:var(--muted)}.vl.no li::before{content:"\2715"}
+.vl.yes li::before{content:"\2713";color:var(--g2)}
+.plan .kind{font-size:13px;color:var(--muted);margin-top:-6px}
+@media(max-width:680px){.vs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -419,10 +430,10 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
   <div class="hero-bg"></div>
   <div class="hero-in">
     <div class="pbadge">Official Shopify Partner since 2019</div>
-    <h1>Build your own brand. Live life on your terms.</h1>
-    <p>Start an ecommerce business with a small investment. We build your store, and on our Run My Store plans we run and grow it with you.</p>
+    <h1>Start your own online business.</h1>
+    <p>No shop rent. No huge investment. We build your Shopify store from $100, and can run and grow it for you.</p>
     <div class="btns">
-      <a href="#contact" class="btn btn-w">Book a free Zoom call</a>
+      <a href="#contact" class="btn btn-w">Book a free call</a>
       <a href="#plans" class="btn btn-o">See plans and prices</a>
     </div>
   </div>
@@ -443,16 +454,30 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 </div>
 
 <!-- 02 THE BARRIER -->
+<section class="w" id="opportunity">
+  <div class="head">
+    <div class="lab rv">The opportunity</div>
+    <h2 class="mk">Your own business no longer needs a huge investment.</h2>
+    <p class="sub rv">A physical shop costs a lot before the first sale. An online store lets you start small and grow slowly.</p>
+  </div>
+  <div class="vs">
+    <div class="card cu"><h3>A traditional shop</h3><ul class="vl no"><li>Rent and deposit for the space</li><li>Money spent on fittings and furniture</li><li>Staff wages, often from day one</li><li>A lot of stock bought upfront</li><li>Customers mostly from your area</li></ul></div>
+    <div class="card cu win"><h3>Your online store</h3><ul class="vl yes"><li>No shop rent or fittings</li><li>Store builds from $100, one-time</li><li>Run it yourself, or we manage it</li><li>Start with a few products and add more</li><li>Reach customers far beyond your city</li></ul></div>
+  </div>
+  <p class="fine rv">You will still pay for Shopify, your domain, your products and any advertising.</p>
+</section>
+
+<!-- BARRIER -->
 <section class="w" id="barrier">
   <div class="head">
     <div class="lab rv">What holds people back</div>
-    <h2 class="mk">Most people never start. Not because of the idea.</h2>
-    <p class="sub rv">They stop at one of three walls. We take all three down.</p>
+    <h2 class="mk">Three reasons people never start.</h2>
+    <p class="sub rv">We have an answer for each one.</p>
   </div>
   <div class="grid3 wall">
-    <div class="card cu"><div class="num">WALL 01</div><h3>Never built a business?</h3><p>Perfect. No code, no design, no Shopify skills needed. We handle the whole build.</p></div>
-    <div class="card cu"><div class="num">WALL 02</div><h3>Short on time?</h3><p>Keep your job. On our Run My Store plans, we handle daily operations with you.</p></div>
-    <div class="card cu"><div class="num">WALL 03</div><h3>Small budget?</h3><p>We priced this for real people, not big companies. Store builds start at $100, one-time.</p></div>
+    <div class="card cu"><div class="num">01</div><h3>"I have no experience."</h3><p>You don't need code or design skills. We build the whole store for you.</p></div>
+    <div class="card cu"><div class="num">02</div><h3>"I have no time."</h3><p>Keep your job. With our management plans, we handle the daily work with you.</p></div>
+    <div class="card cu"><div class="num">03</div><h3>"I have a small budget."</h3><p>Start with a $100 build. Spend more only when you are ready.</p></div>
   </div>
 </section>
 
@@ -460,14 +485,14 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 <section class="w" id="how">
   <div class="head">
     <div class="lab rv">How it works</div>
-    <h2 class="mk">From idea to live store.</h2>
-    <p class="sub rv">Four steps from first call to open store. You always know what comes next.</p>
+    <h2 class="mk">From idea to open store in four steps.</h2>
+    <p class="sub rv">Simple and clear, so you always know what happens next.</p>
   </div>
   <div class="grid4 steps" id="steps">
-    <div class="card cu"><div class="num">STEP 1</div><h3>Free call</h3><p>Zoom, phone or WhatsApp. Tell us your idea and we'll tell you honestly which plan fits.</p><p class="you"><b>You bring:</b> your idea or niche</p></div>
-    <div class="card cu"><div class="num">STEP 2</div><h3>Share your brand</h3><p>Send your brand name and logo if you have them, plus a few stores you like.</p><p class="you"><b>We do:</b> match the store to your taste</p></div>
-    <div class="card cu"><div class="num">STEP 3</div><h3>We build your store</h3><p>Free-Theme in 4 days, Custom in 7 to 10 days, Weekly in about 3 weeks.</p><p class="you"><b>Profit Share:</b> timeline set on your call</p></div>
-    <div class="card cu"><div class="num">STEP 4</div><h3>Open for business</h3><p>Your branded store goes live, ready to sell.</p><p class="you"><b>Run My Store:</b> we keep managing it</p></div>
+    <div class="card cu"><div class="num">STEP 1</div><h3>Free call</h3><p>Tell us your idea and budget on Zoom, phone or WhatsApp. We suggest the plan that fits.</p><p class="you"><b>You bring:</b> your idea or niche</p></div>
+    <div class="card cu"><div class="num">STEP 2</div><h3>Share your brand</h3><p>Send your brand name, your logo if you have one, and a few stores you like.</p><p class="you"><b>We do:</b> match the style you like</p></div>
+    <div class="card cu"><div class="num">STEP 3</div><h3>We build your store</h3><p>Starter Launch in 4 days, Signature Store in 7 to 10 days, Managed Growth in about 3 weeks.</p><p class="you"><b>Profit Partner:</b> timeline set on your call</p></div>
+    <div class="card cu"><div class="num">STEP 4</div><h3>Open and grow</h3><p>Your store goes live. Run it yourself, or let us manage it.</p><p class="you"><b>Managed plans:</b> we keep working on it</p></div>
   </div>
 </section>
 
@@ -475,8 +500,8 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 <section class="w wide" id="work">
   <div class="head">
     <div class="lab rv">Store designs</div>
-    <h2 class="mk">Store designs we build.</h2>
-    <p class="sub rv">A look at the styles we create. Yours is built around your own brand and niche.</p>
+    <h2 class="mk">Store styles we can create.</h2>
+    <p class="sub rv">Pick a style you like. We shape it around your brand and products.</p>
   </div>
   <div class="refwrap">
     <div class="refs" id="refs">
@@ -501,7 +526,7 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
   <div class="head">
     <div class="lab l rv">Our track record</div>
     <h2 class="mk">Experience you can build on.</h2>
-    <p class="sub rv">Hundreds of stores built, clients in four countries, and a Shopify partnership that began in 2019.</p>
+    <p class="sub rv">We have been building stores as an official Shopify partner since 2019.</p>
   </div>
   <div class="stats rv">
     <div class="stat"><b data-count="500" data-suffix="+">500+</b><span>stores built</span></div>
@@ -515,48 +540,67 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 <section class="w" id="why">
   <div class="head">
     <div class="lab rv">Why start with us</div>
-    <h2 class="mk">Built around your brand.</h2>
-    <p class="sub rv">Your idea sets the direction. We do the heavy lifting.</p>
+    <h2 class="mk">Low risk to start. Built for return.</h2>
+    <p class="sub rv">Our model aims to get the most from a small budget: start low, see what sells, then invest more.</p>
   </div>
   <div class="grid3">
-    <div class="card cu"><h3>Built around your idea</h3><p>Your niche, your brand, your references. We shape the store around you.</p></div>
-    <div class="card cu"><h3>Guided at every step</h3><p>From the first call to daily running, someone is always there to explain what comes next.</p></div>
-    <div class="card cu"><h3>Your name on the brand</h3><p>It's your store and your brand. We build and run it so you can focus on your life.</p></div>
+    <div class="card cu"><h3>Small investment</h3><p>Builds start at $100. You skip shop rent, fittings and other large costs.</p></div>
+    <div class="card cu"><h3>Money spent wisely</h3><p>Test first. Put more money only into the products that sell.</p></div>
+    <div class="card cu"><h3>We earn as you earn</h3><p>On Profit Partner you pay $300 to start, then 30% of net profit. No profit means no share to pay.</p></div>
+  </div>
+  <p class="fine rv">Every business carries some risk. We do not guarantee sales or returns.</p>
+</section>
+
+<!-- GROWTH PATH -->
+<section class="w" id="grow">
+  <div class="head">
+    <div class="lab rv">Your growth path</div>
+    <h2 class="mk">Start slow. Grow step by step.</h2>
+    <p class="sub rv">You don't have to do everything on day one.</p>
+  </div>
+  <div class="grid3">
+    <div class="card cu"><div class="num">STAGE 1</div><h3>Launch</h3><p>Open your store with a few good products and a small budget.</p></div>
+    <div class="card cu"><div class="num">STAGE 2</div><h3>Learn</h3><p>See what people view and buy. Improve the store and try small ad budgets.</p></div>
+    <div class="card cu"><div class="num">STAGE 3</div><h3>Grow</h3><p>Put more behind what works. Let us manage the daily work so you can scale.</p></div>
   </div>
 </section>
 
 <!-- 07 PLANS -->
 <section class="w" id="plans">
   <div class="head">
-    <div class="lab rv">Compare plans</div>
-    <h2 class="mk">Four ways to start your brand.</h2>
-    <p class="sub rv">From fully hands-off to fully hands-on. Pick the one that fits your goals.</p>
+    <div class="lab rv">Plans and prices</div>
+    <h2 class="mk">Choose the plan that fits your stage.</h2>
+    <p class="sub rv">Two plans build your store. Two build it and manage it for you.</p>
   </div>
   <div class="grid4">
-    <div class="plan rec cu">
-      <div class="badge">Best for most people</div>
-      <div class="n">Run My Store · Profit Share</div>
-      <div class="pr">$300 <small>+ 30% of profit</small></div>
-      <div class="d">You keep 70% of net profit.</div><ul class="inc"><li>Store built and branded</li><li>Ads launched for you</li><li>Daily operations run with you</li><li>Ongoing management</li></ul>
-      <a href="#plan/profit">See full details →</a>
+    <div class="plan cu">
+      <div class="n">Starter Launch</div>
+      <div class="kind">Free-theme store</div>
+      <div class="pr">$100 <small>one-time</small></div>
+      <div class="d">The lowest-cost way to start.</div><ul class="inc"><li>Free Shopify theme</li><li>Your branding</li><li>Ready to sell in 4 days</li></ul>
+      <a href="#plan/free">See full details →</a>
     </div>
     <div class="plan cu">
-      <div class="n">Run My Store · Weekly</div>
-      <div class="pr">$150 <small>/ week</small></div>
-      <div class="d">Flat fee, no profit share.</div><ul class="inc"><li>Store built and branded</li><li>Live in about 3 weeks</li><li>Ongoing management</li></ul>
-      <a href="#plan/weekly">See full details →</a>
-    </div>
-    <div class="plan cu">
-      <div class="n">Custom Store</div>
+      <div class="n">Signature Store</div>
+      <div class="kind">Custom design</div>
       <div class="pr">$250 <small>one-time</small></div>
       <div class="d">A store made to your taste.</div><ul class="inc"><li>Built around your brand</li><li>Your references and theme</li><li>Delivered in 7 to 10 days</li></ul>
       <a href="#plan/custom">See full details →</a>
     </div>
     <div class="plan cu">
-      <div class="n">Free-Theme Store</div>
-      <div class="pr">$100 <small>one-time</small></div>
-      <div class="d">The lowest-cost way to launch.</div><ul class="inc"><li>Free Shopify theme</li><li>Your branding</li><li>Ready to sell in 4 days</li></ul>
-      <a href="#plan/free">See full details →</a>
+      <div class="n">Managed Growth</div>
+      <div class="kind">Weekly management</div>
+      <div class="pr">$150 <small>/ week</small></div>
+      <div class="d">Flat fee. You keep all profit.</div><ul class="inc"><li>Store built and branded</li><li>Live in about 3 weeks</li><li>Ongoing management</li></ul>
+      <a href="#plan/weekly">See full details →</a>
+    </div>
+    <div class="plan rec cu">
+      <div class="badge">Best for most people</div>
+      <div class="n">Profit Partner</div>
+      <div class="kind">Profit share</div>
+      <div class="pr">$300 <small>+ 30% of profit</small></div>
+      <div class="d">You keep 70% of net profit.</div><ul class="inc"><li>Store built and branded</li><li>Ads launched for you</li><li>Daily operations run with you</li><li>Ongoing management</li></ul>
+      <a href="#plan/profit">See full details →</a>
     </div>
   </div>
   <p class="fine rv">Prices are our fees. Shopify's subscription, your domain and any paid apps are billed separately. Ask about ad budget on your free call.</p>
@@ -566,7 +610,7 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 <section class="w" id="intake">
   <div class="head">
     <div class="lab rv">The current intake</div>
-    <h2 class="mk">Seats open in short intakes.</h2>
+    <h2 class="mk">Limited places in each intake.</h2>
     <p class="sub rv">We work with only 15-20 stores at a time, so every brand gets real attention.</p>
   </div>
   <div class="intake cu">
@@ -592,18 +636,18 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 <section class="w" id="faq">
   <div class="head">
     <div class="lab rv">Common questions</div>
-    <h2 class="mk">Questions people ask first.</h2>
-    <p class="sub rv">Straight answers, no fine print.</p>
+    <h2 class="mk">Clear answers before you start.</h2>
+    <p class="sub rv">Straight answers in simple words.</p>
   </div>
   <div class="faq rv">
-    <details><summary>Why are your prices so low?</summary><p>We want you to start without risking a lot. A small first step is how most great brands begin.</p></details>
-    <details><summary>Is it risky?</summary><p>Every business carries some risk. Starting small keeps yours low, and we guide you through every step.</p></details>
-    <details><summary>What kind of stores can you build?</summary><p>Fashion, skincare, pet care, activewear, hair, single-product stores and more. Tell us your idea and we'll shape it.</p></details>
-    <details><summary>How long until my store is live?</summary><p>It depends on the plan, from 4 days to about 3 weeks. Your free call gives you a clear timeline.</p></details>
-    <details><summary>How does the profit share work?</summary><p>You pay $300 to start. Once your store is live, 30% of net profit covers ongoing management. You keep the rest.</p></details>
-    <details><summary>What costs are not included?</summary><p>Shopify's own subscription, your domain name and any paid apps. Ask about ad budget on your free call.</p></details>
+    <details><summary>How much money do I need to start?</summary><p>Our builds start at $100, one-time. You also pay for Shopify's subscription, your domain, any paid apps, your products and any advertising.</p></details>
+    <details><summary>Why are your prices so low?</summary><p>We want you to start without risking a lot. You can invest more once you see what sells.</p></details>
+    <details><summary>Is it risky?</summary><p>Every business has some risk. Starting online with a small budget keeps it lower than opening a physical shop.</p></details>
+    <details><summary>Do you guarantee sales?</summary><p>No. No one can honestly promise sales. Results depend on your product, price and marketing.</p></details>
+    <details><summary>What kind of stores can you build?</summary><p>Fashion, skincare, pet care, activewear, hair, single-product stores and more.</p></details>
+    <details><summary>How long until my store is live?</summary><p>From 4 days to about 3 weeks, depending on the plan. You get a clear timeline on your free call.</p></details>
+    <details><summary>How does Profit Partner work?</summary><p>You pay $300 to start. Once your store is live, 30% of net profit covers ongoing management. You keep the other 70%.</p></details>
     <details><summary>Who owns the store?</summary><p>It's your store and your brand.</p></details>
-    <details><summary>Do you guarantee sales?</summary><p>No. No one can honestly promise sales. We can tell you which plan fits and what each one includes.</p></details>
   </div>
 </section>
 
@@ -611,11 +655,11 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 <section class="cta on-dark" id="start">
   <div class="head">
     <div class="lab l rv">Book your call</div>
-    <h2 class="mk">Your brand. Your freedom. Our experience.</h2>
-    <p class="sub rv">Book a free Zoom or phone call and we'll tell you honestly which plan fits.</p>
+    <h2 class="mk">Start your own business, one step at a time.</h2>
+    <p class="sub rv">Book a free call. Tell us your idea and budget, and we'll tell you honestly which plan fits.</p>
   </div>
   <a href="#contact" class="btn btn-w rv">Book my free call</a>
-  <div class="f">Shining Star · We help you build and run your own ecommerce brand<br>© 2026 Shining Star</div>
+  <div class="f">Shining Star · We build Shopify stores and help you run and grow them<br>© 2026 Shining Star</div>
 </section>
 
 </main>
@@ -625,7 +669,7 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
   <section class="w" style="max-width:760px;padding-top:40px">
     <a href="#top" class="back">← Back to home</a>
     <h2>Book your free call</h2>
-    <p class="csub">Choose a Zoom call or a phone call. Tell us about your idea and we'll tell you honestly which plan fits.</p>
+    <p class="csub">Choose a Zoom call or a phone call. Tell us your idea and budget, and we'll tell you honestly which plan fits.</p>
     <p class="wa-alt">Prefer WhatsApp? <a href="https://wa.me/923336062638?text=Hi%20Shining%20Star%2C%20I%27d%20like%20to%20know%20more%20about%20your%20plans." target="_blank" rel="noopener">Chat with us</a></p>
     <form id="cf" class="cform" novalidate>
       <div class="two">
@@ -637,10 +681,10 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
         <label>Plan you're interested in
           <select name="plan">
             <option>Not sure yet</option>
-            <option>Run My Store · Profit Share ($300 + 30% of profit)</option>
-            <option>Run My Store · Weekly ($150 / week)</option>
-            <option>Custom Store ($250)</option>
-            <option>Free-Theme Store ($100)</option>
+            <option>Starter Launch ($100)</option>
+            <option>Signature Store ($250)</option>
+            <option>Managed Growth ($150 / week)</option>
+            <option>Profit Partner ($300 + 30% of profit)</option>
           </select>
         </label>
       </div>
@@ -866,26 +910,26 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 
   /* ---------- plan detail pages ---------- */
   var PLANS={
-    profit:{name:'Run My Store · Profit Share',price:'$300',note:'+ 30% of net profit',tag:'Best for most people',
-      tl:'We build it, launch the ads, and run it with you. You keep 70% of net profit.',
-      who:['You want a real business without doing the daily work','You prefer a small start, with our success tied to yours','You want ads and day-to-day operations handled for you'],
+    profit:{name:'Profit Partner',price:'$300',note:'+ 30% of net profit',tag:'Best for most people',
+      tl:'We build your store, launch the ads and run it with you. You keep 70% of net profit.',
+      who:['You want your own business without doing all the daily work','You prefer a small start, with our success tied to yours','You want ads and day-to-day operations handled for you'],
       inc:['Your Shopify store, built and branded','Ads launched for you','Daily operations run with you','Ongoing management after launch'],
       cost:['$300 to get started','Once your store is live, 30% of net profit covers ongoing management','You keep the other 70% of net profit'],
       steps:[['Free call','Tell us your idea. We confirm this plan is the right fit.'],['We build your store','Branded and set up, ready to sell.'],['We launch','Ads go live and operations begin.'],['We run it with you','Ongoing management while your business grows.']]},
-    weekly:{name:'Run My Store · Weekly',price:'$150',note:'per week',tag:'',
-      tl:'Flat fee. No profit share. Live in 3 weeks, then we keep managing it.',
+    weekly:{name:'Managed Growth',price:'$150',note:'per week',tag:'',
+      tl:'We build your store in about 3 weeks, then manage it for a flat weekly fee.',
       who:['You want to keep all of your profit','You prefer one predictable weekly cost','You want us to keep managing the store after launch'],
       inc:['Your Shopify store, built and branded','Live in about 3 weeks','Ongoing management after launch','No profit share'],
       cost:['$150 per week','Flat fee: we take no share of your profit'],
       steps:[['Free call','Tell us your idea. We confirm this plan is the right fit.'],['We build your store','Branded and set up over about 3 weeks.'],['Your store goes live','You are open for business.'],['We keep managing it','Ongoing management for a flat weekly fee.']]},
-    custom:{name:'Custom Store',price:'$250',note:'one-time',tag:'',
-      tl:'Your brand. Your references. Your theme. Delivered in 7 to 10 days.',
+    custom:{name:'Signature Store',price:'$250',note:'one-time',tag:'',
+      tl:'A store designed around your brand and the styles you like, in 7 to 10 days.',
       who:['You already know the look you want','You have stores or themes you love as references','You want a store built exactly to your taste'],
       inc:['A store built around your brand','Your references and theme choices followed','Delivered in 7 to 10 days'],
       cost:['$250 one-time fee'],
       steps:[['Free call','Share your idea and the stores you like.'],['We design to your references','Your brand, your theme, your look.'],['Delivery in 7 to 10 days','Your finished store, ready for you.']]},
-    free:{name:'Free-Theme Store',price:'$100',note:'one-time',tag:'',
-      tl:'Branded and ready to sell in 4 days, on a free Shopify theme.',
+    free:{name:'Starter Launch',price:'$100',note:'one-time',tag:'',
+      tl:'The simple way to start: a branded store on a free Shopify theme, in 4 days.',
       who:['You want the lowest-cost way to start','You want to launch fast','You want to test an idea before investing more'],
       inc:['A branded store on a free Shopify theme','Ready to sell in 4 days'],
       cost:['$100 one-time fee'],
@@ -908,7 +952,7 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
      '<div class="pp-card cmp"><h3>Compare other plans</h3>'+others.map(function(o){return '<a href="#plan/'+o+'">'+PLANS[o].name+'<span>'+PLANS[o].price+'</span></a>'}).join('')+'</div></aside></div>'+'<div class="cfoot">Shining Star · © 2026</div>';
     $$('[data-pick]',$('#plan-page')).forEach(function(a){a.addEventListener('click',function(){pickPlan(k)})});
   }
-  var PLAN_OPT={profit:'Run My Store · Profit Share ($300 + 30% of profit)',weekly:'Run My Store · Weekly ($150 / week)',custom:'Custom Store ($250)',free:'Free-Theme Store ($100)'};
+  var PLAN_OPT={profit:'Profit Partner ($300 + 30% of profit)',weekly:'Managed Growth ($150 / week)',custom:'Signature Store ($250)',free:'Starter Launch ($100)'};
   function pickPlan(k){var sel=$('#cf select[name="plan"]');if(sel&&PLAN_OPT[k])sel.value=PLAN_OPT[k]}
 
   /* ---------- page routing: home / plan page / contact ---------- */
