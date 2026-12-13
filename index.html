@@ -237,13 +237,6 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 
 
 /* banner background video + overlay */
-:root{--ov:rgba(0,128,96,.25)} /* Shopify green overlay: .20 to .30 */
-.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
-.hero-vid::-webkit-media-controls,.hero-vid::-webkit-media-controls-enclosure,.hero-vid::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-.hero-vid.ready{opacity:1}
-.hero-ov{position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--ov)}
-.hero-ov::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,32,26,.30),rgba(0,32,26,0) 28%,rgba(0,32,26,0) 68%,rgba(0,32,26,.24))}
-.hero-ov::after{content:"";position:absolute;inset:0;background:radial-gradient(62% 56% at 50% 46%,rgba(0,32,26,.26),rgba(0,32,26,0) 100%)}
 .hero h1,.hero p,.hero .bridge{text-shadow:0 1px 3px rgba(0,30,24,.45),0 2px 24px rgba(0,30,24,.7)}
 .hero .hero-in p,.hero .bridge{color:#fff}
 
@@ -358,6 +351,47 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 .pbadge{padding:0;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,30,24,.5),0 2px 18px rgba(0,30,24,.7)}
 /* menu links stop below the sticky header so the small section title stays visible */
 #work,#why,#plans,#faq{scroll-margin-top:var(--hdr)}
+
+/* ===== banner: text + store dashboard ===== */
+.hero-bg{background:linear-gradient(135deg,#008060 0%,#034D3E 48%,#00261F 100%)}
+.hero .hero-in{z-index:2}
+.dash{position:relative;z-index:2;width:100%;max-width:520px;margin-top:40px;padding:20px;border-radius:16px;background:#fff;color:var(--ink);text-align:left;box-shadow:0 40px 70px -30px rgba(0,20,15,.65);opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) .5s forwards}
+.d-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.d-tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.d-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.d-kpis div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.d-kpis span{display:block;font-size:12px;color:var(--muted)}
+.d-kpis b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.d-title{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.d-chart{display:flex;gap:8px;height:120px}
+.d-y{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;width:42px;font-size:10px;color:var(--muted);line-height:1;margin:-4px 0}
+.d-plot{position:relative;flex:1;touch-action:pan-y}
+.d-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.d-plot path{vector-effect:non-scaling-stroke;fill:none}
+.d-plot .g{stroke:var(--line);stroke-width:1}
+.d-plot .a{fill:rgba(0,128,96,.1)}
+.d-plot .l{stroke:#008060;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.d-dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#008060;box-shadow:0 0 0 2px #fff}
+.d-x{position:absolute;top:0;bottom:0;left:100%;width:1px;background:var(--muted);opacity:0}
+.d-tip{position:absolute;top:-24px;white-space:nowrap;background:var(--ink);color:#fff;font-size:11px;border-radius:6px;padding:3px 8px;opacity:0;pointer-events:none}
+.d-plot.on .d-x{opacity:.4}.d-plot.on .d-tip{opacity:1}
+.d-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:6px 0 14px 50px}
+.d-feed{list-style:none;margin:0;padding:0;font-size:13px}
+.d-feed li{display:grid;grid-template-columns:1.1fr 1fr .8fr 1.2fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.d-feed em{font-style:normal;font-weight:600;color:var(--g2);text-align:right}
+.d-feed li.new{animation:dnew 1.4s ease-out}
+@keyframes dnew{from{opacity:0;transform:translateY(-8px);background:var(--tint)}40%{opacity:1;transform:none;background:var(--tint)}to{background:transparent}}
+.d-note{margin-top:10px;font-size:11px;line-height:1.5;color:var(--muted)}
+.hero .dash p{color:var(--muted);text-shadow:none;max-width:none;font-size:11px}
+@media(min-width:1000px){
+ .hero{display:grid;grid-template-columns:minmax(0,600px) minmax(0,500px);justify-content:center;align-content:center;align-items:center;column-gap:56px;text-align:left}
+ .hero .hero-in{align-items:flex-start;max-width:none}
+ .hero .btns{justify-content:flex-start}
+ .hero h1{font-size:clamp(40px,4.4vw,60px)}
+ .dash{margin-top:0}
+}
+@media(max-width:680px){.dash{margin-top:32px;padding:16px}.d-kpis b{font-size:19px}.d-kpis div{padding:8px}.d-feed li:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){.dash{opacity:1;animation:none}.d-feed li.new{animation:none}}
 </style>
 </head>
 <body>
@@ -383,16 +417,28 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 <!-- 01 THE DREAM -->
 <div class="hero">
   <div class="hero-bg"></div>
-  <video class="hero-vid" id="hvid" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" controlslist="nodownload nofullscreen noremoteplayback"></video>
-  <div class="hero-ov"></div>
   <div class="hero-in">
     <div class="pbadge">Official Shopify Partner since 2019</div>
     <h1>Build your own brand. Live life on your terms.</h1>
-    <p>Start an ecommerce business with a small investment. We build your store, and on our Run My Store plans we run it with you.</p>
+    <p>Start an ecommerce business with a small investment. We build your store, and on our Run My Store plans we run and grow it with you.</p>
     <div class="btns">
       <a href="#contact" class="btn btn-w">Book a free Zoom call</a>
       <a href="#plans" class="btn btn-o">See plans and prices</a>
     </div>
+  </div>
+  <div class="dash" id="dash">
+    <div class="d-top"><b>Store overview</b><span class="d-tag" id="d-tag">Sample data</span></div>
+    <div class="d-kpis">
+      <div><span>Total sales</span><b id="d-sales">$4,280</b></div>
+      <div><span>Orders</span><b id="d-orders">86</b></div>
+      <div><span>Conversion</span><b id="d-conv">2.1%</b></div>
+    </div>
+    <div class="d-title" id="d-title">Daily sales, last 14 days</div>
+    <div class="d-chart" id="d-chart"></div>
+    <div class="d-axis"><span>14 days ago</span><span>Today</span></div>
+    <div class="d-title">Recent orders</div>
+    <ul class="d-feed" id="d-feed"></ul>
+    <p class="d-note" id="d-note">Example dashboard with sample figures. Not a client result.</p>
   </div>
 </div>
 
@@ -658,47 +704,51 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
   function loop(){star();setTimeout(loop,600+Math.random()*1400)}
   if(!reduce)setTimeout(loop,900);
 
-  /* ---------- banner video ----------
-     PASTE YOUR VIDEO LINKS HERE.
-     VIDEO_DESKTOP : the video for all screens (a full https link ending in .mp4, or a file next to this page).
-                     Google Drive links often refuse to play inside a web page. Before going live,
-                     upload the MP4 to Shopify (Content > Files) and paste that link here.
-     VIDEO_MOBILE  : optional lighter copy just for phones. Leave '' to use the same video on phones.
-     VIDEO_FALLBACK: optional backup .mp4 used only if the main link fails. Leave '' for none. */
-  var VIDEO_DESKTOP='14970192_3840_2160_25fps.mp4';
-  var VIDEO_MOBILE='';
-  var VIDEO_FALLBACK='banner.mp4';
+  /* ---------- banner dashboard ----------
+     SAMPLE figures. To show a real store (with the owner's permission): change the numbers,
+     set sample:false and write an honest label and note. The demo orders then switch off. */
+  var DASH={sample:true,label:'Sample data',note:'Example dashboard with sample figures. Not a client result.',
+    days:[180,210,195,240,260,250,290,300,285,340,360,395,420,555],   /* sales per day */
+    orders:86,conversion:'2.1%',
+    feed:[{id:1086,items:2,total:58,status:'Paid'},{id:1085,items:1,total:34,status:'Fulfilled'},{id:1084,items:3,total:91,status:'Fulfilled'}]};
   (function(){
-    var v=$('#hvid'),hero=$('.hero');if(!v)return;
-    var phone=innerWidth<=680,conn=navigator.connection||{};
-    /* phones: don't spend data on Data Saver or slow connections; the green banner shows instead */
-    if(conn.saveData||/2g/.test(conn.effectiveType||'')||(phone&&conn.effectiveType==='3g')){v.remove();return}
-    var triedBackup=false,timer;
-    function ready(){clearTimeout(timer);v.classList.add('ready')}
-    function failed(){
-      clearTimeout(timer);
-      if(!triedBackup&&VIDEO_FALLBACK){triedBackup=true;v.src=VIDEO_FALLBACK;v.load();start()}
-      else{v.classList.remove('ready')}                       /* leave the brand-green banner, nothing looks broken */
+    var box=$('#d-chart');if(!box)return;
+    var days=DASH.days.slice(),orders=DASH.orders,feed=DASH.feed.slice(),added=0,seen=true;
+    function money(n){return '$'+n.toLocaleString('en-US')}
+    $('#d-tag').textContent=DASH.label;$('#d-note').textContent=DASH.note;$('#d-conv').textContent=DASH.conversion;
+    function chart(){
+      var n=days.length,max=Math.ceil(Math.max.apply(null,days)/200)*200;
+      function X(i){return i/(n-1)*100} function Y(v){return 100-v/max*100}
+      var line=days.map(function(v,i){return (i?'L':'M')+X(i).toFixed(2)+' '+Y(v).toFixed(2)}).join(' ');
+      box.innerHTML='<div class="d-y"><span>'+money(max)+'</span><span>'+money(max/2)+'</span><span>$0</span></div><div class="d-plot" role="img" aria-label="Daily sales over '+n+' days, from '+money(days[0])+' to '+money(days[n-1])+'">'+
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 0H100M0 50H100M0 100H100"/><path class="a" d="'+line+' L100 100 L0 100 Z"/><path class="l" d="'+line+'"/></svg>'+
+        '<i class="d-dot" style="left:100%;top:'+Y(days[n-1])+'%"></i><i class="d-x"></i><span class="d-tip"></span></div>';
+      var plot=$('.d-plot'),tip=$('.d-tip'),x=$('.d-x'),dot=$('.d-dot');
+      function show(e){
+        var r=plot.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left)/r.width*(n-1))));
+        x.style.left=dot.style.left=X(i)+'%';dot.style.top=Y(days[i])+'%';
+        tip.textContent=(i===n-1?'Today':(n-1-i)+' days ago')+': '+money(days[i]);
+        tip.style.left=X(i)+'%';tip.style.transform='translateX(-'+X(i)+'%)';plot.classList.add('on');
+      }
+      plot.addEventListener('pointermove',show);plot.addEventListener('pointerdown',show);
+      plot.addEventListener('pointerleave',function(){plot.classList.remove('on');x.style.left=dot.style.left='100%';dot.style.top=Y(days[n-1])+'%'});
     }
-    function start(){
-      var p=v.play();if(p&&p.catch)p.catch(function(){});
-      clearTimeout(timer);timer=setTimeout(function(){if(v.readyState<3)failed()},12000);
+    function totals(){$('#d-sales').textContent=money(days.reduce(function(a,b){return a+b},0));$('#d-orders').textContent=orders}
+    function rows(fresh){
+      $('#d-feed').innerHTML=feed.slice(0,3).map(function(o,i){
+        return '<li'+(fresh&&!i?' class="new"':'')+'><b>#'+o.id+'</b><span>'+o.items+(o.items>1?' items':' item')+'</span><span>'+money(o.total)+'</span><em>'+(o.status==='Paid'?'● ':'✓ ')+o.status+'</em></li>'}).join('');
     }
-    v.addEventListener('playing',ready);
-    v.addEventListener('error',failed);
-    v.src=(phone&&VIDEO_MOBILE)?VIDEO_MOBILE:VIDEO_DESKTOP;
-    v.muted=true;
-    if(reduce){v.removeAttribute('autoplay');v.addEventListener('loadeddata',function(){v.currentTime=.1;ready()});v.pause();return}
-    start();
-    /* if a phone blocks autoplay (e.g. battery saver), start on the first touch or scroll */
-    ['touchstart','click','scroll'].forEach(function(t){
-      addEventListener(t,function(){if(v.paused&&v.getAttribute('src')){var p=v.play();if(p&&p.catch)p.catch(function(){})}},{once:true,passive:true});
-    });
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){es.forEach(function(en){
-        if(en.isIntersecting){var q=v.play();if(q&&q.catch)q.catch(function(){})}else{v.pause()}
-      })},{threshold:0}).observe(hero);
-    }
+    chart();totals();rows();
+    if(!DASH.sample||reduce)return;
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe($('#dash'));
+    var next=[{items:1,total:42},{items:2,total:67},{items:1,total:29},{items:3,total:88},{items:2,total:54},{items:1,total:36}];
+    var timer=setInterval(function(){
+      if(!seen||document.hidden||$('#home').hidden)return;
+      var o=next[added++];orders++;days[days.length-1]+=o.total;
+      feed.unshift({id:feed[0].id+1,items:o.items,total:o.total,status:'Paid'});
+      chart();totals();rows(true);
+      if(added>=next.length)clearInterval(timer);
+    },4500);
   })();
 
   /* ---------- intake timer: one logic drives the top bar and the section ---------- */
