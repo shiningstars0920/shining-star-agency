@@ -346,6 +346,18 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
 .fine{margin:22px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.6;color:var(--muted)}
 @media(max-width:900px){.steps::before{display:none}}
 @media(max-width:680px){.grid4.steps{grid-template-columns:1fr}.hdr nav{gap:0;justify-content:space-between;font-size:13px}}
+
+/* 2: floating buttons use the same corner shape as the site buttons */
+.f-wa,.f-top{border-radius:10px}
+/* 3: the whole plan card is clickable */
+.plan{cursor:pointer}
+.plan a::after{content:"";position:absolute;inset:0;z-index:2}
+.plan a:focus-visible{outline:0}
+.plan:focus-within{outline:3px solid var(--dot);outline-offset:3px}
+/* 4: partner line is plain text, not a button */
+.pbadge{padding:0;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,30,24,.5),0 2px 18px rgba(0,30,24,.7)}
+/* menu links stop below the sticky header so the small section title stays visible */
+#work,#why,#plans,#faq{scroll-margin-top:var(--hdr)}
 </style>
 </head>
 <body>
@@ -357,7 +369,7 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
   <span class="bar-l">Current intake closes in</span>
   <div class="clock"><div><b class="cd-d">3</b><span>Days</span></div><div><b class="cd-h">00</b><span>Hours</span></div><div><b class="cd-m">00</b><span>Mins</span></div><div><b class="cd-s">00</b><span>Secs</span></div></div>
   <div class="seats" aria-hidden="true"></div>
-  <span class="seatnote">7 seats per intake</span>
+  <span class="seatnote" style="display:none"></span>
 </div>
 
 <header class="hdr" id="hdr">
@@ -382,13 +394,12 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
       <a href="#plans" class="btn btn-o">See plans and prices</a>
     </div>
   </div>
-  <div class="bridge">What holds people back</div>
 </div>
 
 <!-- 02 THE BARRIER -->
 <section class="w" id="barrier">
   <div class="head">
-    <div class="lab rv">The barrier</div>
+    <div class="lab rv">What holds people back</div>
     <h2 class="mk">Most people never start. Not because of the idea.</h2>
     <p class="sub rv">They stop at one of three walls. We take all three down.</p>
   </div>
@@ -397,7 +408,6 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
     <div class="card cu"><div class="num">WALL 02</div><h3>Short on time?</h3><p>Keep your job. On our Run My Store plans, we handle daily operations with you.</p></div>
     <div class="card cu"><div class="num">WALL 03</div><h3>Small budget?</h3><p>We priced this for real people, not big companies. Store builds start at $100, one-time.</p></div>
   </div>
-  <div class="bridge rv">See how it works</div>
 </section>
 
 <!-- 03 HOW IT WORKS -->
@@ -413,13 +423,12 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
     <div class="card cu"><div class="num">STEP 3</div><h3>We build your store</h3><p>Free-Theme in 4 days, Custom in 7 to 10 days, Weekly in about 3 weeks.</p><p class="you"><b>Profit Share:</b> timeline set on your call</p></div>
     <div class="card cu"><div class="num">STEP 4</div><h3>Open for business</h3><p>Your branded store goes live, ready to sell.</p><p class="you"><b>Run My Store:</b> we keep managing it</p></div>
   </div>
-  <div class="bridge rv">See store designs</div>
 </section>
 
 <!-- 04 THE WORK -->
 <section class="w wide" id="work">
   <div class="head">
-    <div class="lab rv">The work</div>
+    <div class="lab rv">Store designs</div>
     <h2 class="mk">Store designs we build.</h2>
     <p class="sub rv">A look at the styles we create. Yours is built around your own brand and niche.</p>
   </div>
@@ -439,13 +448,12 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
     </div>
     <div class="rnav"><button type="button" id="r-prev" aria-label="Previous designs">←</button><button type="button" id="r-next" aria-label="Next designs">→</button></div>
   </div>
-  <div class="bridge rv">Our track record</div>
 </section>
 
 <!-- 05 WHO WE ARE -->
 <section class="w who on-dark" id="about">
   <div class="head">
-    <div class="lab l rv">Who we are</div>
+    <div class="lab l rv">Our track record</div>
     <h2 class="mk">Experience you can build on.</h2>
     <p class="sub rv">Hundreds of stores built, clients in four countries, and a Shopify partnership that began in 2019.</p>
   </div>
@@ -455,13 +463,12 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
     <div class="stat"><b data-count="4.8" data-dec="1" data-suffix="★">4.8★</b><span>average rating from 500+ client reviews</span></div>
     <div class="stat"><b data-count="4">4</b><span>countries served</span></div>
   </div>
-  <div class="bridge rv">Why start with us</div>
 </section>
 
 <!-- 06 WHY US -->
 <section class="w" id="why">
   <div class="head">
-    <div class="lab rv">Why people start with us</div>
+    <div class="lab rv">Why start with us</div>
     <h2 class="mk">Built around your brand.</h2>
     <p class="sub rv">Your idea sets the direction. We do the heavy lifting.</p>
   </div>
@@ -470,13 +477,12 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
     <div class="card cu"><h3>Guided at every step</h3><p>From the first call to daily running, someone is always there to explain what comes next.</p></div>
     <div class="card cu"><h3>Your name on the brand</h3><p>It's your store and your brand. We build and run it so you can focus on your life.</p></div>
   </div>
-  <div class="bridge rv">Compare plans</div>
 </section>
 
 <!-- 07 PLANS -->
 <section class="w" id="plans">
   <div class="head">
-    <div class="lab rv">Choose your way in</div>
+    <div class="lab rv">Compare plans</div>
     <h2 class="mk">Four ways to start your brand.</h2>
     <p class="sub rv">From fully hands-off to fully hands-on. Pick the one that fits your goals.</p>
   </div>
@@ -508,7 +514,6 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
     </div>
   </div>
   <p class="fine rv">Prices are our fees. Shopify's subscription, your domain and any paid apps are billed separately. Ask about ad budget on your free call.</p>
-  <div class="bridge rv">The current intake</div>
 </section>
 
 <!-- 08 THE INTAKE (same timer as the top bar) -->
@@ -535,13 +540,12 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
       <a href="#contact" class="btn btn-w">Claim a seat</a>
     </div>
   </div>
-  <div class="bridge rv">Common questions</div>
 </section>
 
 <!-- 09 QUESTIONS -->
 <section class="w" id="faq">
   <div class="head">
-    <div class="lab rv">Questions</div>
+    <div class="lab rv">Common questions</div>
     <h2 class="mk">Questions people ask first.</h2>
     <p class="sub rv">Straight answers, no fine print.</p>
   </div>
@@ -555,13 +559,12 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
     <details><summary>Who owns the store?</summary><p>It's your store and your brand.</p></details>
     <details><summary>Do you guarantee sales?</summary><p>No. No one can honestly promise sales. We can tell you which plan fits and what each one includes.</p></details>
   </div>
-  <div class="bridge rv">Book your call</div>
 </section>
 
 <!-- 10 YOUR MOVE -->
 <section class="cta on-dark" id="start">
   <div class="head">
-    <div class="lab l rv">Your move</div>
+    <div class="lab l rv">Book your call</div>
     <h2 class="mk">Your brand. Your freedom. Our experience.</h2>
     <p class="sub rv">Book a free Zoom or phone call and we'll tell you honestly which plan fits.</p>
   </div>
@@ -732,7 +735,7 @@ section.w{padding:var(--py) var(--px);max-width:1216px;margin:0 auto}
     setCd('.cd-h',pad(Math.floor(rem%DAY/3600000)));
     setCd('.cd-m',pad(Math.floor(rem%3600000/60000)));
     setCd('.cd-s',pad(Math.floor(rem%60000/1000)));
-    $$('.seatnote').forEach(function(e){e.textContent=known?left+' of '+TOTAL+' seats left':(e.parentNode.classList.contains('seatsrow')?'Ask about open seats on your free call':TOTAL+' seats per intake')});
+    $$('.seatnote').forEach(function(e){var inCard=e.parentNode.classList.contains('seatsrow');e.textContent=known?left+' of '+TOTAL+' seats left':(inCard?'Ask about open seats on your free call':'');if(!inCard)e.style.display=known?'':'none'});
     $$('.seats').forEach(function(b){b.style.display=known?'':'none'});
     seatBoxes.forEach(function(list){list.forEach(function(s,k){s.className='seat'+(k>=left?' taken':'')})});
   }
